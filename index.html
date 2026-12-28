@@ -47,10 +47,11 @@
       <input id="search" placeholder="Search requests">
       <select id="filter">
         <option>All</option>
-        <option>Pending</option>
+        <option>Draft</option>
+        <option>Pending Approval</option>
         <option>Approved</option>
-        <option>Rejected</option>
-        <option>Fulfilled</option>
+        <option>Dispatched</option>
+        <option>Completed</option>
         <option>Cancelled</option>
       </select>
     </div>
@@ -109,7 +110,6 @@
           <input id="date" name="requestDate" type="date" required>
         </label>
 
-        <!-- UPDATED: Requested By is now a typeable text field -->
         <label>Requested By <em>*</em>
           <input
             type="text"
@@ -148,7 +148,15 @@
         </label>
 
         <label>Request Status <em>*</em>
-          <input name="status" value="Pending" readonly aria-readonly="true">
+          <select name="status" required>
+            <option value="">Select request status</option>
+            <option value="Draft">Draft</option>
+            <option value="Pending Approval" selected>Pending Approval</option>
+            <option value="Approved">Approved</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
         </label>
 
       </div>
@@ -162,11 +170,10 @@
         <label>Inventory Manager
           <input
             type="text"
-            id="by"
-            name="by"
-            placeholder="Enter employee name"
+            id="manager"
+            name="manager"
+            placeholder="Enter inventory manager name"
             autocomplete="name"
-            required
           >
         </label>
 
