@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee Inventory Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <h2>▦ RefexOne</h2><small>INVENTORY PORTAL</small>
+  <nav><a class="active">▣ My Inventory</a><a href="#requests">☷ My Requests</a></nav>
+  <div class="profile">E　 Employee<br><small>Employee Portal</small></div>
+</aside>
+<main>
+  <header>Workspace　/　<b>My Inventory</b><span id="today"></span></header>
+  <section class="welcome">
+    <div><small>EMPLOYEE WORKSPACE</small><h1>Request the stock you need.</h1><p>Raise inventory requests and track their progress in one place.</p></div>
+    <button id="new">＋ Create Request</button>
+  </section>
+  <section class="stats">
+    <article>Total Requests<strong id="total">0</strong></article>
+    <article>Pending Approval<strong id="pending">0</strong></article>
+    <article>Approved<strong id="approved">0</strong></article>
+    <article>Rejected<strong id="rejected">0</strong></article>
+  </section>
+  <section class="panel" id="requests">
+    <div class="heading">
+      <div><h2>My Recent Requests</h2><p>Review your submissions and follow their status.</p></div>
+      <input id="search" placeholder="Search requests">
+      <select id="filter"><option>All</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Fulfilled</option><option>Cancelled</option></select>
+    </div>
+    <div class="scroll"><table><thead><tr><th>REQUEST ID</th><th>PRODUCT</th><th>QUANTITY</th><th>PRIORITY</th><th>SUBMITTED</th><th>STATUS</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="empty">☷<h3>No requests yet</h3><p>Select Create Request to submit your first inventory request.</p></div>
+    <small id="summary"></small>
+  </section>
+  <footer>Employee Inventory Portal · Request stock through your inventory team</footer>
+</main>
+
+<div class="backdrop" id="modal" aria-hidden="true">
+  <form id="form" class="request-form">
+    <button type="button" class="x" id="close" aria-label="Close">×</button>
+    <div class="form-top"><span class="form-icon">▤</span><div><small>NEW SUBMISSION</small><h2>Create Inventory Request</h2><p>Enter the request information and approval details.</p></div></div>
+
+    <section class="form-section">
+      <h3>Request Details</h3>
+      <div class="form-grid">
+        <label>Request ID <em>*</em><input id="requestId" name="requestId" required readonly></label>
+        <label>Request Date <em>*</em><input id="date" name="requestDate" type="date" required></label>
+        <label>Requested By <em>*</em>
+          <select name="by" required><option value="">Select employee</option><option>Arun Kumar</option><option>Kabilan S</option><option>Keerthana Manoharan</option><option>Employee</option></select>
+        </label>
+        <label>Department <em>*</em><input name="department" required placeholder="Enter department"></label>
+        <label>Product Name <em>*</em><input name="product" required placeholder="Enter product name"></label>
+        <label>Requested Quantity <em>*</em><input name="qty" type="number" min="1" step="1" required placeholder="Enter quantity"></label>
+        <label>Fulfillment Location <em>*</em><input name="location" required placeholder="Enter fulfillment location"></label>
+        <label>Request Priority <em>*</em>
+          <select name="priority" required><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>
+        </label>
+        <label>Request Status <em>*</em>
+          <select name="status" required><option>Pending</option><option>Approved</option><option>Rejected</option><option>Fulfilled</option><option>Cancelled</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="form-section approval-section">
+      <h3>Approval Details</h3>
+      <div class="form-grid approval-grid">
+        <label>Inventory Manager
+          <select name="manager"><option value="">Select inventory manager</option><option>Kabilan S</option><option>Inventory Manager</option><option>Administration Team</option></select>
+        </label>
+        <label>Approval Timestamp<input name="approvalTimestamp" type="datetime-local"></label>
+        <label class="rich-label">Cancellation Reason
+          <div class="rich-editor">
+            <div class="editor-toolbar" role="toolbar" aria-label="Text formatting">
+              <button type="button" data-command="bold" aria-label="Bold"><b>B</b></button>
+              <button type="button" data-command="italic" aria-label="Italic"><i>I</i></button>
+              <button type="button" data-command="subscript" aria-label="Subscript">X<sub>₂</sub></button>
+              <button type="button" data-command="superscript" aria-label="Superscript">X<sup>2</sup></button>
+              <button type="button" data-command="createLink" aria-label="Insert link">↗</button>
+              <button type="button" data-command="removeFormat" aria-label="Clear formatting">Tx</button>
+            </div>
+            <div id="cancellationReason" class="rich-input" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Enter cancellation reason"></div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button type="submit">Submit Request</button></div>
+  </form>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
