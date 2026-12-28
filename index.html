@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -47,9 +48,18 @@
       <div class="form-grid">
         <label>Request ID <em>*</em><input id="requestId" name="requestId" required readonly></label>
         <label>Request Date <em>*</em><input id="date" name="requestDate" type="date" required></label>
+
         <label>Requested By <em>*</em>
-          <select name="by" required><option value="">Select employee</option><option>Arun Kumar</option><option>Kabilan S</option><option>Keerthana Manoharan</option><option>Employee</option></select>
+          <input
+            type="text"
+            id="by"
+            name="by"
+            placeholder="Enter employee name"
+            autocomplete="name"
+            required
+          >
         </label>
+
         <label>Department <em>*</em><input name="department" required placeholder="Enter department"></label>
         <label>Product Name <em>*</em><input name="product" required placeholder="Enter product name"></label>
         <label>Requested Quantity <em>*</em><input name="qty" type="number" min="1" step="1" required placeholder="Enter quantity"></label>
