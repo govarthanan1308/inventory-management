@@ -47,7 +47,7 @@ $('#form').onsubmit=async e=>{
       requestedQuantity:Number(f.get('qty')),
       fulfillmentLocation:f.get('location'),
       requestPriority:f.get('priority'),
-      requestStatus:'Pending',
+      requestStatus: f.get('status'),
       inventoryManager:f.get('manager')||'',
       approvalTimestamp:f.get('approvalTimestamp')||'',
       cancellationReason:$('#cancellationReason').innerHTML,
